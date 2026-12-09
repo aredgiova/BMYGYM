@@ -3,14 +3,16 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const measurementId = "G-5ZH4R52182";
+// Destination published in the Google tag container supplied for this site.
+const measurementId = "G-QNCNFY1QBB";
 const googleTagId = "GTM-T82N642P";
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
-  "ga-disable-G-5ZH4R52182"?: boolean;
+  "ga-disable-G-QNCNFY1QBB"?: boolean;
 };
 let initialized = false;
+let hadConsent = false;
 
 function clearAnalyticsCookies() {
   const hostname = window.location.hostname;
@@ -30,7 +32,9 @@ export function Analytics({ allowed, enabled }: { allowed: boolean; enabled: boo
   useEffect(() => {
     const target = window as AnalyticsWindow;
     const consent = allowed && enabled;
-    target["ga-disable-G-5ZH4R52182"] = !consent;
+    const newlyAllowed = consent && !hadConsent;
+    hadConsent = consent;
+    target["ga-disable-G-QNCNFY1QBB"] = !consent;
     if (!consent) {
       if (initialized) target.gtag?.("consent", "update", { analytics_storage: "denied" });
       clearAnalyticsCookies();
@@ -49,12 +53,14 @@ export function Analytics({ allowed, enabled }: { allowed: boolean; enabled: boo
         analytics_storage: "granted", ad_storage: "denied",
         ad_user_data: "denied", ad_personalization: "denied",
       });
-      gtag("js", new Date());
-      gtag("config", measurementId, {
-        send_page_view: false, allow_google_signals: false,
+      // The container owns its destination. A legacy config command would
+      // load another tag; set shared parameters before container initialization.
+      gtag("set", {
+        allow_google_signals: false,
         allow_ad_personalization_signals: false,
         page_location: pageLocation, page_referrer: "",
       });
+      gtag("js", new Date());
       const script = document.createElement("script");
       script.id = "bmygym-analytics";
       script.async = true;
@@ -65,13 +71,19 @@ export function Analytics({ allowed, enabled }: { allowed: boolean; enabled: boo
       initialized = true;
     } else {
       gtag("consent", "update", { analytics_storage: "granted" });
+      // The existing container resumes without another initialization event.
+      if (newlyAllowed) {
+        gtag("event", "page_view", { send_to: measurementId, page_location: pageLocation, page_referrer: "" });
+      }
     }
-    gtag("event", "page_view", { page_location: pageLocation, page_referrer: "" });
+    gtag("set", { page_location: pageLocation, page_referrer: "" });
+    // Initial and route page views are owned by the container's published
+    // enhanced measurement settings, avoiding duplicate manual route events.
 
     function track(name: string, parameters: Record<string, string> = {}) {
-      if (target["ga-disable-G-5ZH4R52182"]) return;
+      if (target["ga-disable-G-QNCNFY1QBB"]) return;
       gtag("event", name, {
-        ...parameters, page_location: pageLocation,
+        ...parameters, send_to: measurementId, page_location: pageLocation,
         language: document.documentElement.lang,
       });
     }
