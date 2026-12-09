@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Arrow } from "@/components/ui/arrow";
+import { FormPrivacySummary } from "@/components/privacy/form-privacy-summary";
 import { localePath, type Locale } from "@/i18n/config";
 import type { CommonCopy } from "@/i18n/types";
 import {
@@ -365,6 +366,7 @@ export function EnquiryForm({ locale, copy }: { locale: Locale; copy: CommonCopy
           <label htmlFor="website">{content.honeypot}</label>
           <input id="website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
+        <FormPrivacySummary text={content.dataNotice} />
         <label className="privacy-check">
           <input
             id="privacy"

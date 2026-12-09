@@ -34,7 +34,14 @@
     "cookieBody": "With your permission, we use Google Analytics to understand visits and interest in our services. You can accept analytics or continue with essential preferences only. We remember your choice for 180 days.",
     "cookieLink": "Read the cookie policy",
     "retreats": "BMYGYM Retreats",
-    "consultation": "Request a private consultation"
+    "consultation": "Request a private consultation",
+    "businessAddress": "Business Address",
+    "privateEnquiries": "Private Enquiries",
+    "appointmentOnly": "By appointment only",
+    "founder": "Founder",
+    "journal": "Journal",
+    "contact": "Contact",
+    "explore": "Explore BMYGYM"
   },
   "cookieNotice": {
     "title": "Cookies & privacy",
@@ -101,7 +108,8 @@
       "Other"
     ],
     "expectedTimeline": "Expected Timeline",
-    "timelinePlaceholder": "Your anticipated timing"
+    "timelinePlaceholder": "Your anticipated timing",
+    "dataNotice": "Bojana Pesic (BMYGYM) processes the details you provide to respond to your enquiry and, where applicable, prepare a professional engagement. To request access, correction or deletion of your data, or exercise other applicable rights, contact hello@bmygym.com. Further information is available in the Privacy Policy."
   },
   "validation": {
     "fullName": "Please enter your name (2–120 characters).",
@@ -127,7 +135,7 @@
     "success": "Thank you for your enquiry. Your project has been submitted for initial consideration. We will be in touch should further information or a private consultation be appropriate."
   },
   "legal": {
-    "lastUpdated": "Last updated: 11 November 2026",
+    "lastUpdated": "Last updated: 8 December 2026",
     "back": "Return to project enquiry",
     "legal": {
       "title": "Legal Notice",
@@ -315,7 +323,6 @@
         {
           "title": "3. Use of cookies",
           "paragraphs": [
-            "BMYGYM aims to use only those cookies and similar technologies necessary for the operation, security and functionality of its website, unless additional technologies are introduced and disclosed.",
             "We store your analytics choice in browser local storage under bmygym.cookie-consent.v2 for 180 days. The welcome introduction stores its dismissal date under bmygym.welcome.v1 for 180 days so it does not interrupt repeat visits. These preferences are not used for advertising. Language selection is reflected in the URL. Fonts and images are served by the website itself.",
             "Strictly necessary technologies may be used without prior consent where permitted by applicable law."
           ]
@@ -339,7 +346,6 @@
           "paragraphs": [
             "Visitors may manage or delete cookies and local website storage through their browser settings.",
             "The notice lets you allow analytics or continue with essential preferences only. Cookie Settings in the footer reopens these choices so you can change your preference or withdraw analytics consent at any time.",
-            "Where optional cookies requiring consent are used, visitors will be provided with an appropriate means of accepting, rejecting or managing those cookies.",
             "Your choice is remembered for 180 days. The notice appears again when it expires, if local website storage is deleted or if the consent version changes. If the browser blocks local storage, the choice is remembered only for the current page."
           ]
         },

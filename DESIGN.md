@@ -93,6 +93,8 @@ components:
 
 Updated 22 October 2026 for the authorised refinement of the existing five-language site and four newly supplied concept images. This records the implementation; runtime validation is recorded separately. The user requested a local preview before any repository upload or publication.
 
+8 December 2026 addition: the seven-language footer, Founder proposal and Journal infrastructure extend this same architectural identity. The palette, font families, square controls and existing home composition remain the foundation. This is a bounded addition to the incumbent system; the October record above retains its historical scope. Current implementation and verification are recorded in `docs/ajustes-transparencia-2026-12-08.md`.
+
 ## Overview
 
 **Creative North Star: "The Architectural Portfolio"**
@@ -109,7 +111,7 @@ Source of truth: `src/app/globals.css`, `src/app/[locale]/layout.tsx`, and the i
 - Neutral ivory, off-white and pale beige, with restrained taupe accents and no yellow cast.
 - Fine serif headlines, readable supporting text and generous section space.
 - A two-column editorial opening with the complete supplied photograph, followed by a separate introduction.
-- A discreet language selector and fully localised content in English, German, French, Spanish and Russian.
+- A discreet language selector and localised content in English, German, Spanish, French, Russian, Italian and Arabic; Arabic uses the established local fonts and RTL reading direction.
 - Clear private-client and professional-partner profiles, with a formal paid Blueprint commission.
 - Three generous Land, Sea and Air chapters, alternating image and copy on desktop.
 - Square controls, thin dividers and subtle accessible motion.
@@ -145,9 +147,24 @@ The frontmatter records global defaults. Headings use balanced wrapping and norm
 
 The hero display uses the frontmatter display scale (44–64px at the default root) with 1.12 line height. From 768px to 1023px it is 3.5rem (56px), and below 768px it uses `clamp(2.5rem, 9.5vw, 3.5rem)` (40–56px). Headlines, buttons and text links allow long translated words to wrap within their containers. Reading widths commonly use 40–54ch; the hero positioning is capped at 43ch and environment copy at 48ch.
 
+The December editorial pages deliberately extend the display scale for standalone page titles, retaining the inherited serif families, normal weight and neutral colors. These are local roles in `src/features/editorial/editorial.css`, not replacements for the home typography:
+
+| Editorial role | Implemented scale |
+| --- | --- |
+| Founder and Journal page title | `clamp(3.25rem, 5.8vw, 5.5rem)` (52–88px at the default root), line height 1.12. The Founder title becomes `clamp(3rem, 11vw, 4rem)` (48–64px) below 768px. |
+| Founder role below the name | `clamp(1.75rem, 2.7vw, 2.75rem)` (28–44px), line height 1.35. |
+| Founder sections and Journal supporting sections | `clamp(2rem, 2.7vw, 2.75rem)` (32–44px), line height 1.22 and a 22ch maximum measure. |
+| Journal introduction | Serif `clamp(1.75rem, 2.5vw, 2.5rem)` (28–40px), line height 1.4 and a 30ch maximum measure. |
+| Journal entry title | `clamp(2rem, 3.3vw, 3.5rem)` (32–56px). |
+| Article title and section heading | Title `clamp(2.75rem, 4.8vw, 4.75rem)` (44–76px); section heading `clamp(2rem, 3vw, 2.75rem)` (32–44px). |
+
+Editorial metadata and footer labels use the shared auxiliary reading scale. The expanded title range preserves generous whitespace and wraps long translated words; it does not introduce another font family or typographic treatment.
+
 ## Layout
 
 The editorial container is centered with a maximum width of 1680px and fluid gutters. General vertical section spacing is `--section-space: clamp(88px, 8.5vw, 148px)`; individual features tune that rhythm. Desktop compositions pair image and copy, give each environment its own full-width chapter, and retain an asymmetric two-image vision grid. The hero image keeps its full intrinsic composition with automatic height. Other images use explicit aspect ratios and `object-fit: cover`; preserve the supplied composition and each intentional crop.
+
+The December footer keeps the wordmark and existing pale surface, with business address and private enquiries in two adjacent columns from 768px upward. From 768px to 1100px this pair sits below the brand; below 768px address and enquiries stack in reading order. Founder uses a `1.12fr 0.88fr` introduction with the existing portrait in a 4:5 crop. Subsequent Founder sections and Journal rows use open `0.9fr 1.1fr` compositions separated by hairlines, with 56px vertical padding. They stack below 768px with 40px padding. Article prose is limited to 70ch, and its image to 1100px. These layouts inherit the established page gutters and RTL direction, while names, email and postal lines preserve their Latin order.
 
 The introduction below the hero has `1.3fr 1fr` columns, an adjustable 60–140px gap and 88px vertical padding. A separate “Two Ways to Work With Us” section follows: one section heading and two open editorial blocks, each with a 3:2 image, an h3, short description and enquiry button. Equal columns use a 32–72px fluid gap; buttons align at the bottom without fixed text heights. Below 768px the blocks stack with a 48px gap. There are no card borders, shadows or extra badges. Private Clients uses the newly supplied coastal residence concept; Professional Partners retains the architectural design study. Land and Air use image / copy columns of `1.15fr 0.85fr`; Sea reverses them at widths of at least 768px. Each chapter has a 48–112px column gap, with 100px between chapters on desktop. All three images use `ConceptImage`; Land and AIR retain a 3:2 aspect ratio, while Sea keeps its responsive crops. The Blueprint has 120px vertical padding and a single hairline division between its introduction and paid-service scope. Signature Concepts uses a `1.35fr 1fr` image grid, a 64px gap and a 112px offset on the capsule column. The supplied ivory Fitness Wall retains a 1402:1122 frame. The enquiry form has a fine vertical division on desktop and a horizontal division when stacked.
 
@@ -185,6 +202,8 @@ Buttons, input fields, image frames and section panels are square. Fine one-pixe
 - **Environment chapters:** image and `.environment-copy` are sibling elements within each article. All three chapter titles link to the enquiry with a consistent inline arrow; all three concept images are also links with descriptive accessible names. Desktop image requests use `55vw`, changing to `100vw` below 768px. Preserve the aviation disclosure and its technical-feasibility and certification qualification.
 - **Editorial disclosures:** native `details` / `summary`, a hairline boundary and an arrow rotating 90 degrees when open. Keep supporting descriptions in the reading flow.
 - **Footer and legal pages:** restrained localised links and reusable typography. Footer navigation and notes use 14px, while contact details follow the reading scale; footer groups wrap and stack on mobile. Legal copy uses the reading scale within a 1040px maximum page width. Legal pages preserve the selected locale. Legal draft notices use sand; factual and approval requirements remain explicit in all languages.
+- **Founder and Journal:** reuse the shared header, footer, text links, neutral palette and editorial serif. Founder uses the existing portrait and factual proposal; Journal uses an honest empty state until approved articles exist. Keep section rules and open columns rather than introducing boxed cards or decorative badges. Article author, dates and image belong in the visible reading flow.
+- **Business identity and form privacy:** make the supplied postal address, appointment-only contact and concise privacy summary readable within the existing composition. Retain the same contact email and the legal/cookie links. The first privacy layer uses the shared small-text scale and an underlined email link; it does not interrupt the enquiry with a new visual treatment.
 
 ## Do's and Don'ts
 

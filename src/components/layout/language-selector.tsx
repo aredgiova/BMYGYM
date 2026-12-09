@@ -4,6 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { isLocale, languageNames, locales, localePath, type Locale } from "@/i18n/config";
 import { PROFILE_SELECTION_EVENT } from "@/features/enquiry/profile-selection";
+import { useEditorialLanguages } from "@/features/editorial/language-provider";
 
 function subscribeLocation(callback: () => void) {
   window.addEventListener("hashchange", callback);
@@ -20,6 +21,7 @@ function serverSuffix() { return ""; }
 
 export function LanguageSelector({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname();
+  const editorialLanguages = useEditorialLanguages();
   const suffix = useSyncExternalStore(subscribeLocation, locationSuffix, serverSuffix);
   const disclosure = useRef<HTMLDetailsElement>(null);
   const segment = pathname.split("/")[1];
@@ -52,7 +54,7 @@ export function LanguageSelector({ locale, label }: { locale: Locale; label: str
       </summary>
       <nav aria-label={label}>
         {locales.map((language) => (
-          <a key={language} href={localePath(language, path === "/" ? "" : path) + suffix}
+          <a key={language} href={editorialLanguages?.[language] ?? (localePath(language, path === "/" ? "" : path) + suffix)}
             hrefLang={language} lang={language} aria-current={locale === language ? "true" : undefined}
             onClick={() => {
               if (disclosure.current) disclosure.current.open = false;

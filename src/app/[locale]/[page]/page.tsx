@@ -7,7 +7,8 @@ import { getBookingCopy } from "@/i18n/booking";
 import { BookingPage } from "@/features/booking/booking-page";
 import { RetreatsPage } from "@/features/retreats/retreats-page";
 import { getRetreatsCopy } from "@/i18n/retreats";
-import { isIndexingEnabled } from "@/config/site";
+import { isIndexingEnabled, siteConfig } from "@/config/site";
+import { pageStructuredData, serializeStructuredData } from "@/config/structured-data";
 
 const pages = ["privacy", "legal", "cookies", "accessibility", "retreats", "private-consultation"] as const;
 type Page = (typeof pages)[number];
@@ -35,7 +36,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     title: common.legal[page].title,
     description: common.legal[page].sections[0].paragraphs[0],
     alternates: {canonical:localePath(locale,page),languages:Object.fromEntries([...locales.map(l=>[l,localePath(l,page)]),["x-default",localePath("en",page)]])},
-    robots:{index:false,follow:false},
+    robots:{index:false,follow:isIndexingEnabled},
     openGraph: {title:common.legal[page].title, description:common.legal[page].sections[0].paragraphs[0], url:localePath(locale,page)},
     twitter: {title:common.legal[page].title, description:common.legal[page].sections[0].paragraphs[0]},
   };
@@ -44,15 +45,26 @@ export default async function InformationPage({params}: Props) {
   const {locale, page} = await params;
   if (!isLocale(locale) || !isPage(page)) notFound();
   const {common} = await getDictionary(locale);
+  const booking = page === "retreats" || page === "private-consultation" ? getBookingCopy(locale)[page === "retreats" ? "retreat" : page] : null;
+  const retreats = page === "retreats" ? getRetreatsCopy(locale) : null;
+  const legal = page !== "retreats" && page !== "private-consultation" ? common.legal[page] : null;
+  const structuredData = <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeStructuredData(pageStructuredData({
+    url: siteConfig.url,
+    locale,
+    path: page,
+    title: retreats?.title ?? booking?.title ?? legal!.title,
+    description: retreats?.metaDescription ?? booking?.intro ?? legal!.sections[0].paragraphs[0],
+  }))}} />;
   if (page === "retreats") {
-    return <RetreatsPage locale={locale} copy={common} booking={getBookingCopy(locale)} retreats={getRetreatsCopy(locale)} />;
+    return <>{structuredData}<RetreatsPage locale={locale} copy={common} booking={getBookingCopy(locale)} retreats={getRetreatsCopy(locale)} /></>;
   }
   if (page === "private-consultation") {
-    return <BookingPage locale={locale} copy={common} booking={getBookingCopy(locale)} intent={page} />;
+    return <>{structuredData}<BookingPage locale={locale} copy={common} booking={getBookingCopy(locale)} intent={page} /></>;
   }
   const content = common.legal[page];
   return (
     <LegalLayout locale={locale} copy={common} title={content.title} lastUpdated={common.legal.lastUpdated}>
+      {structuredData}
       {content.sections.map(section => <section key={section.title}>
         <h2>{section.title}</h2>
         {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph.split(/(hello@bmygym\.com|www\.aepd\.es|\n)/).map((part,index) => {

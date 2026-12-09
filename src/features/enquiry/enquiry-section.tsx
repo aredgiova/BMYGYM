@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { EnquiryForm } from "./enquiry-form";
 import { Arrow } from "@/components/ui/arrow";
-import type { Locale } from "@/i18n/config";
+import { localePath, type Locale } from "@/i18n/config";
 import type { CommonCopy } from "@/i18n/types";
 
 export function EnquirySection({locale, copy}: {locale: Locale; copy: CommonCopy}) {
@@ -24,7 +25,7 @@ export function EnquirySection({locale, copy}: {locale: Locale; copy: CommonCopy
             height={973}
             unoptimized
           />
-          <p className="founder-signature"><bdi dir="ltr" lang="en">Bojana Pesic</bdi><span>{text.founder}</span></p>
+          <p className="founder-signature"><Link href={localePath(locale, "founder")}><bdi dir="ltr" lang="en">Bojana Pesic</bdi><span>{text.founder}</span></Link></p>
         </div>
       </div>
       <EnquiryForm locale={locale} copy={copy} />

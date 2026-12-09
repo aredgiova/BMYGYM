@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { isIndexingEnabled, siteConfig } from "@/config/site";
+import { organizationStructuredData, serializeStructuredData } from "@/config/structured-data";
 import "../globals.css";
 import { notFound } from "next/navigation";
 import { isLocale, locales, localePath, localeDirection } from "@/i18n/config";
@@ -70,6 +71,13 @@ export default async function RootLayout({children, params}: Readonly<{children:
   return (
     <html lang={locale} dir={localeDirection(locale)} className={`${bodoni.variable} ${manrope.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeStructuredData(organizationStructuredData({
+          url: siteConfig.url,
+          name: siteConfig.name,
+          email: siteConfig.email,
+          locale,
+          description: common.meta.description,
+        }))}} />
         <a href="#main-content" className="skip-link">{common.nav.skip}</a>
         <LocaleProvider locale={locale} common={common}>
           <CookieNoticeProvider analyticsEnabled={isIndexingEnabled}>{children}</CookieNoticeProvider>

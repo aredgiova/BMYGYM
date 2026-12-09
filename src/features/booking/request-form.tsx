@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { Arrow } from "@/components/ui/arrow";
+import { FormPrivacySummary } from "@/components/privacy/form-privacy-summary";
 import { localePath, type Locale } from "@/i18n/config";
 import type { BookingCopy, BookingIntent } from "@/i18n/booking";
 import type { CommonCopy } from "@/i18n/types";
@@ -129,6 +130,7 @@ export function RequestForm({ locale, copy, booking, intent }: {
           <label htmlFor="website">{copy.form.honeypot}</label>
           <input id="website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
+        <FormPrivacySummary text={copy.form.dataNotice} />
         <label className="privacy-check">
           <input id="privacy" name="privacy" type="checkbox" required {...fieldProps("privacy")} />
           <span>{copy.form.privacyBefore}{/[’']$/.test(copy.form.privacyBefore) ? "" : " "}<Link href={localePath(locale, "privacy")} target="_blank" rel="noopener">{copy.form.privacyLink}</Link>{" "}{copy.form.privacyAfter} *</span>

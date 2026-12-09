@@ -1,3 +1,5 @@
+import { businessConfig } from "./business.ts";
+
 const canonicalUrl = new URL(process.env.SITE_URL || "https://www.bmygym.com");
 
 if (!["http:", "https:"].includes(canonicalUrl.protocol)) {
@@ -10,10 +12,10 @@ export const isIndexingEnabled =
   (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
 
 export const siteConfig = {
-  name: "BMYGYM",
+  name: businessConfig.name,
   title: "BMYGYM | Bespoke Longevity Environments for Land, Sea & Air",
   description:
     "BMYGYM creates and integrates bespoke longevity environments for exceptional residences, superyachts, luxury hospitality and private aviation.",
   url: canonicalUrl.origin,
-  email: "hello@bmygym.com",
+  email: businessConfig.email,
 } as const;

@@ -34,7 +34,14 @@
     "cookieBody": "Con il suo consenso, utilizziamo Google Analytics per comprendere le visite e l’interesse verso i nostri servizi. È possibile accettare l’analisi oppure continuare con le sole preferenze essenziali. La scelta viene memorizzata per 180 giorni.",
     "cookieLink": "Leggi l’informativa sui cookie",
     "retreats": "BMYGYM Retreats",
-    "consultation": "Richiedi una consulenza privata"
+    "consultation": "Richiedi una consulenza privata",
+    "businessAddress": "Indirizzo professionale",
+    "privateEnquiries": "Richieste private",
+    "appointmentOnly": "Solo su appuntamento",
+    "founder": "Fondatrice",
+    "journal": "Journal",
+    "contact": "Contatti",
+    "explore": "Scopri BMYGYM"
   },
   "cookieNotice": {
     "title": "Cookie e privacy",
@@ -61,18 +68,33 @@
     "emailPlaceholder": "nome@esempio.com",
     "clientType": "La richiesta proviene da",
     "clientPlaceholder": "Seleziona il profilo",
-    "clientOptions": ["Cliente privato", "Partner professionale"],
+    "clientOptions": [
+      "Cliente privato",
+      "Partner professionale"
+    ],
     "company": "Società / Organizzazione",
     "companyPlaceholder": "Società o organizzazione",
     "optional": "(facoltativo)",
     "projectType": "Categoria del progetto",
     "projectPlaceholder": "Seleziona la categoria",
-    "projectOptions": ["Residenza privata", "Ospitalità di alta gamma", "Superyacht", "Aviazione privata", "Collaborazione professionale"],
+    "projectOptions": [
+      "Residenza privata",
+      "Ospitalità di alta gamma",
+      "Superyacht",
+      "Aviazione privata",
+      "Collaborazione professionale"
+    ],
     "location": "Ubicazione del progetto",
     "locationPlaceholder": "Città, Paese o destinazione",
     "projectStage": "Fase del progetto",
     "stagePlaceholder": "Seleziona la fase",
-    "stageOptions": ["Ideazione", "Pianificazione", "Sviluppo", "Refit", "Altro"],
+    "stageOptions": [
+      "Ideazione",
+      "Pianificazione",
+      "Sviluppo",
+      "Refit",
+      "Altro"
+    ],
     "message": "Breve descrizione del progetto",
     "messagePlaceholder": "Lo spazio, la visione e ciò che si desidera realizzare…",
     "messageHint": "20–5.000 caratteri. Non includere dati sensibili relativi alla salute.",
@@ -86,7 +108,8 @@
     "sending": "Invio della richiesta…",
     "sendingStatus": "Invio della richiesta privata…",
     "emailFallback": "Scrivi a hello@bmygym.com",
-    "noScript": "Per inviare una richiesta senza JavaScript, scrivere a hello@bmygym.com."
+    "noScript": "Per inviare una richiesta senza JavaScript, scrivere a hello@bmygym.com.",
+    "dataNotice": "Bojana Pesic (BMYGYM) tratta i dati forniti per rispondere alla richiesta e, se pertinente, preparare un incarico professionale. Per richiedere l’accesso, la rettifica o la cancellazione dei dati, o esercitare altri diritti applicabili, contatta hello@bmygym.com. Ulteriori informazioni sono disponibili nell’Informativa sulla privacy."
   },
   "validation": {
     "fullName": "Inserire nome e cognome (2–120 caratteri).",
@@ -112,7 +135,7 @@
     "success": "Grazie per la sua richiesta. Il progetto è stato inviato per una prima valutazione. La contatteremo qualora siano opportune ulteriori informazioni o una consulenza privata."
   },
   "legal": {
-    "lastUpdated": "Ultimo aggiornamento: 11 novembre 2026",
+    "lastUpdated": "Ultimo aggiornamento: 8 dicembre 2026",
     "back": "Torna alla richiesta di progetto",
     "legal": {
       "title": "Note legali",
@@ -300,7 +323,6 @@
         {
           "title": "3. Utilizzo dei cookie",
           "paragraphs": [
-            "BMYGYM intende utilizzare soltanto i cookie e le tecnologie analoghe necessari al funzionamento, alla sicurezza e alle funzionalità del sito, salvo l’introduzione e la comunicazione di tecnologie aggiuntive.",
             "Memorizziamo la scelta relativa all’analisi nell’archivio locale del browser con la chiave bmygym.cookie-consent.v2 per 180 giorni. La presentazione iniziale memorizza la data di chiusura con la chiave bmygym.welcome.v1 per 180 giorni, per non interrompere le visite successive. Queste preferenze non vengono utilizzate per la pubblicità. La lingua selezionata è riportata nell’URL. Caratteri e immagini sono forniti direttamente dal sito.",
             "Le tecnologie strettamente necessarie possono essere utilizzate senza consenso preventivo ove consentito dalla legge applicabile."
           ]
@@ -324,7 +346,6 @@
           "paragraphs": [
             "I visitatori possono gestire o eliminare i cookie e i dati locali del sito tramite le impostazioni del browser.",
             "L’avviso permette di consentire l’analisi oppure di proseguire con le sole preferenze essenziali. La voce Impostazioni dei cookie nel piè di pagina riapre queste opzioni per modificare la scelta o revocare il consenso all’analisi in qualsiasi momento.",
-            "Qualora vengano utilizzati cookie facoltativi che richiedono il consenso, i visitatori disporranno di uno strumento adeguato per accettarli, rifiutarli o gestirli.",
             "La scelta viene memorizzata per 180 giorni. L’avviso riappare alla scadenza, se i dati locali del sito vengono eliminati o se cambia la versione del consenso. Se il browser blocca l’archiviazione locale, la scelta viene ricordata soltanto per la pagina corrente."
           ]
         },

@@ -34,7 +34,14 @@
     "cookieBody": "Mit Ihrer Erlaubnis nutzen wir Google Analytics, um Besuche und das Interesse an unseren Dienstleistungen zu verstehen. Sie können der Analyse zustimmen oder nur mit notwendigen Einstellungen fortfahren. Wir speichern Ihre Wahl für 180 Tage.",
     "cookieLink": "Cookie-Richtlinie lesen",
     "retreats": "BMYGYM Retreats",
-    "consultation": "Ein persönliches Beratungsgespräch anfragen"
+    "consultation": "Ein persönliches Beratungsgespräch anfragen",
+    "businessAddress": "Geschäftsadresse",
+    "privateEnquiries": "Private Anfragen",
+    "appointmentOnly": "Nur nach Vereinbarung",
+    "founder": "Gründerin",
+    "journal": "Journal",
+    "contact": "Kontakt",
+    "explore": "BMYGYM entdecken"
   },
   "cookieNotice": {
     "title": "Cookies & Datenschutz",
@@ -101,7 +108,8 @@
       "Sonstige"
     ],
     "expectedTimeline": "Vorgesehener Zeitrahmen",
-    "timelinePlaceholder": "Ihr geplanter Zeitrahmen"
+    "timelinePlaceholder": "Ihr geplanter Zeitrahmen",
+    "dataNotice": "Bojana Pesic (BMYGYM) verarbeitet Ihre Angaben, um Ihre Anfrage zu beantworten und gegebenenfalls einen beruflichen Auftrag vorzubereiten. Für Auskunft, Berichtigung oder Löschung Ihrer Daten sowie weitere anwendbare Rechte wenden Sie sich an hello@bmygym.com. Weitere Informationen finden Sie in der Datenschutzerklärung."
   },
   "validation": {
     "fullName": "Bitte geben Sie Ihren Namen ein (2–120 Zeichen).",
@@ -127,7 +135,7 @@
     "success": "Vielen Dank für Ihre Anfrage. Ihr Projekt wurde zur ersten Prüfung übermittelt. Wir melden uns bei Ihnen, wenn weitere Informationen oder ein persönliches Beratungsgespräch sinnvoll sind."
   },
   "legal": {
-    "lastUpdated": "Letzte Aktualisierung: 11. November 2026",
+    "lastUpdated": "Zuletzt aktualisiert: 8. Dezember 2026",
     "back": "Zurück zur Projektanfrage",
     "legal": {
       "title": "Impressum",
@@ -315,7 +323,6 @@
         {
           "title": "3. Verwendung von Cookies",
           "paragraphs": [
-            "BMYGYM verfolgt das Ziel, nur solche Cookies und ähnlichen Technologien zu verwenden, die für den Betrieb, die Sicherheit und die Funktionalität seiner Website erforderlich sind, sofern nicht weitere Technologien eingeführt und offengelegt werden.",
             "Wir speichern Ihre Entscheidung zur Analyse für 180 Tage im lokalen Browserspeicher unter bmygym.cookie-consent.v2. Die Begrüßung speichert ihr Schließdatum für 180 Tage unter bmygym.welcome.v1, damit sie wiederkehrende Besuche nicht unterbricht. Diese Einstellungen werden nicht für Werbung verwendet. Die Sprachauswahl wird in der URL abgebildet. Schriftarten und Bilder werden von der Website selbst bereitgestellt.",
             "Unbedingt erforderliche Technologien können ohne vorherige Einwilligung eingesetzt werden, soweit das geltende Recht dies zulässt."
           ]
@@ -339,7 +346,6 @@
           "paragraphs": [
             "Besucher können Cookies und den lokalen Websitespeicher über ihre Browsereinstellungen verwalten oder löschen.",
             "Im Hinweis können Sie die Analyse erlauben oder ausschließlich mit notwendigen Einstellungen fortfahren. Die Cookie-Einstellungen in der Fußzeile öffnen diese Auswahl erneut, damit Sie Ihre Entscheidung jederzeit ändern oder Ihre Einwilligung zur Analyse widerrufen können.",
-            "Werden optionale, einwilligungspflichtige Cookies verwendet, erhalten Besucher eine geeignete Möglichkeit, diese Cookies zu akzeptieren, abzulehnen oder zu verwalten.",
             "Ihre Entscheidung wird für 180 Tage gespeichert. Der Hinweis erscheint nach Ablauf dieser Frist erneut, ebenso wenn der lokale Websitespeicher gelöscht wird oder sich die Version der Einwilligung ändert. Blockiert der Browser den lokalen Speicher, wird Ihre Wahl nur für die aktuelle Seite berücksichtigt."
           ]
         },

@@ -1,0 +1,28 @@
+{
+  "founder": {
+    "title": "Bojana Pesic — Fundadora y directora creativa",
+    "role": "Fundadora y directora creativa",
+    "description": "Bojana Pesic, fundadora de BMYGYM. Una visión que une Psicología, Administración de Empresas, movimiento, bienestar y diseño personalizado.",
+    "intro": "BMYGYM reúne la psicología humana, el movimiento, el bienestar, la longevidad y la creación de entornos personalizados. Detrás de esta visión está Bojana Pesic, fundadora y directora creativa.",
+    "imageAlt": "Bojana Pesic, fundadora y directora creativa de BMYGYM",
+    "sections": [
+      {"id": "academic-background", "title": "Formación académica — Psicología y Administración de Empresas", "paragraphs": ["La formación universitaria de Bojana en Psicología y Administración de Empresas reúne la comprensión de las personas y la perspectiva empresarial. Esta doble formación forma parte de la identidad de BMYGYM."]},
+      {"id": "professional-background", "title": "Trayectoria profesional y empresarial", "paragraphs": ["Como fundadora y directora creativa, Bojana incorpora estas disciplinas a la visión empresarial y creativa de BMYGYM: la conceptualización de entornos personalizados de movimiento, recuperación y longevidad."]},
+      {"id": "design-philosophy", "title": "Filosofía de diseño", "paragraphs": ["La psicología humana, el bienestar y el diseño se contemplan en conjunto. El entorno se concibe en torno a la persona, conectando el movimiento y la recuperación con el carácter del espacio."]},
+      {"id": "vision", "title": "La visión detrás de BMYGYM", "paragraphs": ["BMYGYM — House of Luxury Longevity. Bespoke Longevity Environments. LAND · SEA · AIR.", "La visión conecta el bienestar personal con el diseño arquitectónico, creando entornos para la forma en que las personas viven, se mueven y se recuperan."]},
+      {"id": "international-vision", "title": "Visión empresarial internacional", "paragraphs": ["La visión internacional de BMYGYM abarca residencias privadas y villas, superyates, hotelería boutique y aviación privada. La discreción y una presencia empresarial identificable y profesional se complementan."]}
+    ],
+    "enquiry": "Consultas privadas"
+  },
+  "journal": {
+    "title": "Journal",
+    "description": "El Journal de BMYGYM: perspectivas sobre longevidad de lujo, bienestar arquitectónico, psicología, artesanía y entornos personalizados en tierra, mar y aire.",
+    "intro": "Perspectivas sobre longevidad, arquitectura y el arte de vivir bien.",
+    "emptyTitle": "Nuestra colección editorial está tomando forma.",
+    "emptyText": "Las próximas publicaciones explorarán las ideas detrás de BMYGYM. Mientras tanto, descubre a la persona y la filosofía que dan forma a esta visión.",
+    "founderLink": "Conoce a la fundadora",
+    "themesTitle": "Perspectivas editoriales",
+    "categories": {"luxury-longevity": "Longevidad de lujo", "architectural-wellness": "Entornos arquitectónicos de bienestar", "psychology-wellbeing": "Psicología, bienestar y rendimiento humano", "superyacht-wellness": "Bienestar en superyates", "private-aviation": "Aviación privada y recuperación", "residential-wellness": "Bienestar residencial a medida", "luxury-hospitality": "El futuro de la hospitalidad de lujo", "european-craftsmanship": "Artesanía y diseño europeos"},
+    "readArticle": "Leer artículo", "by": "Por", "published": "Publicado", "updated": "Actualizado", "back": "Volver al Journal"
+  }
+}

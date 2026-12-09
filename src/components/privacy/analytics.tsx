@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const measurementId = "G-5ZH4R52182";
+const googleTagId = "GTM-T82N642P";
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
@@ -57,7 +58,9 @@ export function Analytics({ allowed, enabled }: { allowed: boolean; enabled: boo
       const script = document.createElement("script");
       script.id = "bmygym-analytics";
       script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+      // One Google loader shares the existing dataLayer and gtag initialization.
+      // Insert into HEAD only after the visitor has allowed analytics.
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${googleTagId}`;
       document.head.appendChild(script);
       initialized = true;
     } else {
@@ -84,9 +87,9 @@ export function Analytics({ allowed, enabled }: { allowed: boolean; enabled: boo
       } else if (href === "#retreat-reservation") {
         const section = link.closest("section[id]");
         track("retreat_reservation_click", { placement: section?.id || "retreats_hero" });
-      } else if (/^\/(?:en\/|de\/|es\/|fr\/|ru\/|it\/)?retreats\/?$/.test(href)) {
+      } else if (/^\/(?:en\/|de\/|es\/|fr\/|ru\/|it\/|ar\/)?retreats\/?$/.test(href)) {
         track("retreats_click");
-      } else if (/^\/(?:en\/|de\/|es\/|fr\/|ru\/|it\/)?private-consultation\/?$/.test(href)) {
+      } else if (/^\/(?:en\/|de\/|es\/|fr\/|ru\/|it\/|ar\/)?private-consultation\/?$/.test(href)) {
         track("private_consultation_click");
       }
     }
