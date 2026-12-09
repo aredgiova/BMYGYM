@@ -142,7 +142,7 @@ export function CookieNoticeProvider({ children, analyticsEnabled = false }: { c
 
   return (
     <CookieNoticeContext.Provider value={{ openNotice, visible }}>
-      <Analytics allowed={analyticsAllowed} enabled={analyticsEnabled} />
+      {preference !== undefined && <Analytics allowed={analyticsAllowed} enabled={analyticsEnabled} />}
       {children}
       {visible && (
         <section

@@ -331,7 +331,7 @@
           "title": "4. Analisi e pubblicità",
           "paragraphs": [
             "Con il suo consenso, Google Analytics misura le visite al sito, i clic sui collegamenti ai progetti e ai contatti e le richieste confermate dal nostro fornitore di invio email. Gli eventi relativi alle richieste non includono nome, indirizzo email, descrizione del progetto o altri contenuti dei moduli. Google può trattare dati di utilizzo e del dispositivo e impostare cookie analitici. Non utilizziamo cookie pubblicitari.",
-            "Google Analytics viene caricato solo dopo l’autorizzazione all’analisi. È possibile rifiutare o revocare il consenso tramite Impostazioni dei cookie nel piè di pagina. La revoca interrompe le misurazioni successive e rimuove i cookie di Google Analytics accessibili da questo sito."
+            "Lo script del tag Google viene scaricato all’apertura di una pagina. Questa richiesta trasmette a Google l’indirizzo IP e le informazioni abituali di una richiesta del browser. Le misurazioni analitiche e i cookie di Google Analytics restano disattivati fino all’autorizzazione all’analisi. È possibile rifiutare o revocare il consenso tramite Impostazioni dei cookie nel piè di pagina. La revoca interrompe le misurazioni successive e rimuove i cookie di Google Analytics accessibili da questo sito."
           ]
         },
         {

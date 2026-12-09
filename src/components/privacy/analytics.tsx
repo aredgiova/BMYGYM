@@ -1,18 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { analyticsDisableKey, analyticsMeasurementId as measurementId } from "@/config/analytics";
 
-// Destination published in the Google tag container supplied for this site.
-const measurementId = "G-QNCNFY1QBB";
-const googleTagId = "GTM-T82N642P";
 type AnalyticsWindow = Window & {
-  dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
-  "ga-disable-G-QNCNFY1QBB"?: boolean;
+  [analyticsDisableKey]?: boolean;
 };
-let initialized = false;
-let hadConsent = false;
 
 function clearAnalyticsCookies() {
   const hostname = window.location.hostname;
@@ -29,64 +24,38 @@ function clearAnalyticsCookies() {
 
 export function Analytics({ allowed, enabled }: { allowed: boolean; enabled: boolean }) {
   const pathname = usePathname();
+  const hadConsent = useRef(false);
   useEffect(() => {
     const target = window as AnalyticsWindow;
     const consent = allowed && enabled;
-    const newlyAllowed = consent && !hadConsent;
-    hadConsent = consent;
-    target["ga-disable-G-QNCNFY1QBB"] = !consent;
+    const wasAllowed = hadConsent.current;
+    hadConsent.current = consent;
+    target[analyticsDisableKey] = !consent;
     if (!consent) {
-      if (initialized) target.gtag?.("consent", "update", { analytics_storage: "denied" });
+      if (wasAllowed) target.gtag?.("consent", "update", { analytics_storage: "denied" });
       clearAnalyticsCookies();
       return;
     }
 
-    target.dataLayer ??= [];
-    target.gtag ??= function () {
-      // eslint-disable-next-line prefer-rest-params -- Google consumes the native arguments object as a tag command.
-      target.dataLayer?.push(arguments);
-    };
     const gtag = target.gtag;
+    if (!gtag) return;
     const pageLocation = window.location.origin + window.location.pathname;
-    if (!initialized) {
-      gtag("consent", "default", {
-        analytics_storage: "granted", ad_storage: "denied",
-        ad_user_data: "denied", ad_personalization: "denied",
-      });
-      // The container owns its destination. A legacy config command would
-      // load another tag; set shared parameters before container initialization.
-      gtag("set", {
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        page_location: pageLocation, page_referrer: "",
-      });
-      gtag("js", new Date());
-      const script = document.createElement("script");
-      script.id = "bmygym-analytics";
-      script.async = true;
-      // One Google loader shares the existing dataLayer and gtag initialization.
-      // Insert into HEAD only after the visitor has allowed analytics.
-      script.src = `https://www.googletagmanager.com/gtm.js?id=${googleTagId}`;
-      document.head.appendChild(script);
-      initialized = true;
-    } else {
-      gtag("consent", "update", { analytics_storage: "granted" });
-      // The existing container resumes without another initialization event.
-      if (newlyAllowed) {
-        gtag("event", "page_view", { send_to: measurementId, page_location: pageLocation, page_referrer: "" });
-      }
-    }
     gtag("set", { page_location: pageLocation, page_referrer: "" });
-    // Initial and route page views are owned by the container's published
-    // enhanced measurement settings, avoiding duplicate manual route events.
+    if (!wasAllowed) {
+      gtag("consent", "update", { analytics_storage: "granted" });
+      // Initial automatic views are disabled in the HEAD bootstrap. Send one
+      // only when consent is granted, even if the external script is still loading.
+      gtag("event", "page_view", { send_to: measurementId, page_location: pageLocation, page_referrer: "" });
+    }
+    // Later route views are owned by the container's enhanced measurement.
 
-    function track(name: string, parameters: Record<string, string> = {}) {
-      if (target["ga-disable-G-QNCNFY1QBB"]) return;
+    const track = (name: string, parameters: Record<string, string> = {}) => {
+      if (target[analyticsDisableKey]) return;
       gtag("event", name, {
         ...parameters, send_to: measurementId, page_location: pageLocation,
         language: document.documentElement.lang,
       });
-    }
+    };
     function onClick(event: MouseEvent) {
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       if (!link) return;

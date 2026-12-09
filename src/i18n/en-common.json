@@ -331,7 +331,7 @@
           "title": "4. Analytics and advertising",
           "paragraphs": [
             "With your consent, Google Analytics measures website visits, clicks on commission and contact links, and enquiries confirmed by our email provider. Our enquiry events do not include your name, email address, project description or other form content. Google may process usage and device information and set analytics cookies. We do not use advertising cookies.",
-            "Google Analytics loads only after you allow analytics. You can decline or withdraw your permission through Cookie Settings in the footer. Withdrawal stops subsequent analytics measurement and removes accessible Google Analytics cookies from this website."
+            "The Google tag script downloads when you open a page. This request sends your IP address and standard browser request information to Google. Analytics measurement and Google Analytics cookies remain disabled until you allow analytics. You can decline or withdraw your permission through Cookie Settings in the footer. Withdrawal stops subsequent analytics measurement and removes accessible Google Analytics cookies from this website."
           ]
         },
         {

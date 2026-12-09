@@ -8,6 +8,7 @@ import { isLocale, locales, localePath, localeDirection } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { LocaleProvider } from "@/i18n/provider";
 import { CookieNoticeProvider } from "@/components/privacy/cookie-notice";
+import { GoogleTagHead } from "@/components/privacy/google-tag-head";
 
 const bodoni = localFont({
   src: [
@@ -70,6 +71,7 @@ export default async function RootLayout({children, params}: Readonly<{children:
   const {common} = await getDictionary(locale);
   return (
     <html lang={locale} dir={localeDirection(locale)} className={`${bodoni.variable} ${manrope.variable}`}>
+      <head>{isIndexingEnabled ? <GoogleTagHead /> : null}</head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeStructuredData(organizationStructuredData({
           url: siteConfig.url,

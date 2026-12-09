@@ -331,7 +331,7 @@
           "title": "4. Analyse et publicité",
           "paragraphs": [
             "Avec votre consentement, Google Analytics mesure les visites du site, les clics sur les liens de projets et de contact ainsi que les demandes dont l’envoi est confirmé par notre prestataire de messagerie. Nos événements de demande ne comprennent ni votre nom, ni votre adresse e-mail, ni la description de votre projet, ni aucun autre contenu du formulaire. Google peut traiter des données d’utilisation et d’appareil et déposer des cookies d’analyse. Nous n’utilisons pas de cookies publicitaires.",
-            "Google Analytics n’est chargé qu’après votre autorisation de l’analyse. Vous pouvez refuser ou retirer votre consentement dans les Paramètres des cookies, en pied de page. Le retrait met fin aux mesures ultérieures et supprime les cookies Google Analytics accessibles depuis ce site."
+            "Le script de la balise Google est téléchargé à l’ouverture d’une page. Cette requête transmet à Google votre adresse IP et les informations habituelles d’une requête du navigateur. Les mesures d’analyse et les cookies Google Analytics restent désactivés jusqu’à votre autorisation de l’analyse. Vous pouvez refuser ou retirer votre consentement dans les Paramètres des cookies, en pied de page. Le retrait met fin aux mesures ultérieures et supprime les cookies Google Analytics accessibles depuis ce site."
           ]
         },
         {

@@ -331,7 +331,7 @@
           "title": "4. Analyse und Werbung",
           "paragraphs": [
             "Mit Ihrer Einwilligung misst Google Analytics Website-Besuche, Klicks auf Projekt- und Kontaktlinks sowie Anfragen, deren Übermittlung unser E-Mail-Anbieter bestätigt hat. Unsere Anfrageereignisse enthalten weder Ihren Namen noch Ihre E-Mail-Adresse, Projektbeschreibung oder andere Formularinhalte. Google kann Nutzungs- und Gerätedaten verarbeiten und Analyse-Cookies setzen. Wir verwenden keine Werbe-Cookies.",
-            "Google Analytics wird erst geladen, nachdem Sie die Analyse erlaubt haben. Über die Cookie-Einstellungen in der Fußzeile können Sie Ihre Einwilligung verweigern oder widerrufen. Der Widerruf beendet weitere Analysemessungen und entfernt die von dieser Website aus zugänglichen Google-Analytics-Cookies."
+            "Das Google-Tag-Skript wird beim Öffnen einer Seite heruntergeladen. Diese Anfrage übermittelt Ihre IP-Adresse und die üblichen Angaben einer Browseranfrage an Google. Analysemessungen und Google-Analytics-Cookies bleiben deaktiviert, bis Sie die Analyse erlauben. Über die Cookie-Einstellungen in der Fußzeile können Sie Ihre Einwilligung verweigern oder widerrufen. Der Widerruf beendet weitere Analysemessungen und entfernt die von dieser Website aus zugänglichen Google-Analytics-Cookies."
           ]
         },
         {

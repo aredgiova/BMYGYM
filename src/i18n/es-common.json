@@ -331,7 +331,7 @@
           "title": "4. Analítica y publicidad",
           "paragraphs": [
             "Con su consentimiento, Google Analytics mide las visitas al sitio, los clics en los enlaces de proyectos y contacto y las consultas cuyo envío confirma nuestro proveedor de correo electrónico. Los eventos de consulta no incluyen su nombre, dirección de correo electrónico, descripción del proyecto ni ningún otro contenido del formulario. Google puede tratar datos de uso y del dispositivo e instalar cookies de analítica. No utilizamos cookies publicitarias.",
-            "Google Analytics solo se carga después de que usted permita la analítica. Puede rechazar o retirar su consentimiento desde Configuración de cookies en el pie de página. La retirada detiene las mediciones posteriores y elimina las cookies de Google Analytics accesibles desde este sitio web."
+            "El script de la etiqueta de Google se descarga al abrir una página. Esta solicitud envía a Google su dirección IP y la información habitual de una solicitud del navegador. La medición analítica y las cookies de Google Analytics permanecen desactivadas hasta que usted permita la analítica. Puede rechazar o retirar su consentimiento desde Configuración de cookies en el pie de página. La retirada detiene las mediciones posteriores y elimina las cookies de Google Analytics accesibles desde este sitio web."
           ]
         },
         {
