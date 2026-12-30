@@ -1,0 +1,31 @@
+{
+  "description": "BMYGYM et l’agence berlinoise AKP Architekten Kauschke + Partner allient vision créative et expertise architecturale pour des projets privés à l’international.",
+  "home": {
+    "label": "PARTENARIAT EN ARCHITECTURE",
+    "headline": "Une vision partagée.",
+    "dialogue": "Un dialogue architectural.",
+    "valencia": "Valence · Espagne",
+    "berlin": "Berlin · Allemagne",
+    "credential": "PARTENAIRE INTERNATIONAL EN ARCHITECTURE · AGENCE FONDÉE EN 1991",
+    "text": "Nous associons la vision créative de BMYGYM à une expertise architecturale éprouvée pour accompagner la réalisation de projets privés d’exception dans le monde entier.",
+    "link": "Découvrir notre partenariat en architecture"
+  },
+  "headline": "La vision rencontre l’expertise architecturale.",
+  "subtitle": "Une expertise indépendante. Des valeurs esthétiques partagées.",
+  "location": "Berlin, Allemagne · Agence fondée en 1991",
+  "intro": "BMYGYM collabore avec AKP Architekten Kauschke + Partner, une agence d’architecture indépendante établie à Berlin, forte de plus de trois décennies d’expérience en conception architecturale, en planification et en réalisation de projets.",
+  "collaboration": "Pour les projets privés à l’international, cette collaboration associe la vision créative de BMYGYM à l’expertise architecturale éprouvée d’AKP. Elle s’adapte aux exigences propres à chaque projet.",
+  "disciplines": "VISION CRÉATIVE · ARCHITECTURE · RÉALISATION",
+  "partnerLink": "Découvrir notre partenaire en architecture",
+  "diagram": {
+    "vision": "Vision créative",
+    "visionDetails": "Psychologie · Design · Longévité · Développement de concepts",
+    "architecture": "Expertise architecturale",
+    "architectureDetails": "Architecture · Planification · Réalisation de projets",
+    "specialists": "SPÉCIALISTES SÉLECTIONNÉS",
+    "craftsmanship": "Savoir-faire européen",
+    "craftsmanshipDetails": "Fabrication · Matériaux · Technologie",
+    "result": "Espaces de longévité sur mesure",
+    "environments": "TERRE · MER · AIR"
+  }
+}

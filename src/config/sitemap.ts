@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { locales, localePath } from "../i18n/config.ts";
+import { partnershipPath } from "./partnership.ts";
 import { getArticleLocales, getPublishedArticles, journalArticlePath, type JournalArticle } from "../content/journal.ts";
 
 type SitemapOptions = {
@@ -13,7 +14,7 @@ type SitemapOptions = {
 export function buildSitemap({url, indexingEnabled, founderApproved, articles}: SitemapOptions): MetadataRoute.Sitemap {
   if (!indexingEnabled) return [];
   const origin = new URL(url).origin;
-  const pages = ["", "retreats", "private-consultation", "journal", ...(founderApproved ? ["founder"] : [])];
+  const pages = ["", partnershipPath, "retreats", "private-consultation", "journal", ...(founderApproved ? ["founder"] : [])];
   const entries: MetadataRoute.Sitemap = pages.flatMap(page => {
     const languages = Object.fromEntries([
       ...locales.map(locale => [locale, origin + localePath(locale, page)]),

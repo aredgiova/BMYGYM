@@ -36,11 +36,14 @@
   line-height: 1.35;
 }
 .founder-links {
+  margin-top: 32px;
+}
+.founder-links,
+.founder-profiles {
   display: flex;
   flex-wrap: wrap;
   column-gap: 32px;
   row-gap: 12px;
-  margin-top: 32px;
 }
 .founder-page-portrait img {
   aspect-ratio: 4 / 5;
@@ -73,6 +76,16 @@
   max-width: 65ch;
   color: var(--muted);
 }
+.founder-qualifications {
+  list-style: disc;
+  padding-inline-start: 1.25em;
+  margin-bottom: 22px;
+  color: var(--muted);
+}
+.founder-qualifications li + li {
+  margin-top: 6px;
+}
+.founder-introduction .editorial-lead + .editorial-lead,
 .founder-sections p + p {
   margin-top: 22px;
 }

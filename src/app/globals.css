@@ -2312,9 +2312,20 @@ html[dir="rtl"] .footer-address {
 .form-hint { margin-top: 8px; font-size: var(--text-small); color: var(--muted); }
 .form-field, .section-heading > *, .blueprint-intro, .blueprint-details { min-width: 0; }
 h1, h2, h3, .button, .text-link, .environment-title > span { overflow-wrap: anywhere; }
-.mobile-nav a { gap: 20px; }
+.mobile-nav a { gap: 20px; overflow-wrap: anywhere; line-height: 1.3; }
+@media (max-width: 400px) {
+  .mobile-nav a { font-size: clamp(1.625rem, 8vw, 2rem); padding-block: 10px; }
+}
 @media (min-width: 1440px) {
   .header-enquiry { min-width: 0; padding-inline: 18px; letter-spacing: 0.08em; }
+}
+/* Allow for the full partnership label before the navigation reaches its maximum width. */
+@media (min-width: 1440px) and (max-width: 1659px) {
+  .site-header { padding-inline: clamp(24px, 20vw - 264px, var(--page-gutter)); }
+  .header-inner, .desktop-nav { gap: 16px; }
+  .desktop-nav a, .header-enquiry { letter-spacing: 0.04em; }
+  .header-actions { gap: 8px; }
+  .header-enquiry { padding-inline: 12px; }
 }
 @media (max-width: 767px) {
   .header-inner { gap: 8px; }

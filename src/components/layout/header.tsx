@@ -2,21 +2,29 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Arrow } from "@/components/ui/arrow";
+import { partnershipPath } from "@/config/partnership";
 import { LanguageSelector } from "./language-selector";
 import { localePath, type Locale } from "@/i18n/config";
 import type { CommonCopy } from "@/i18n/types";
 
 export function Header({ isHome = true, locale, copy }: { isHome?: boolean; locale: Locale; copy: CommonCopy["nav"] }) {
+  const prefix = isHome ? "" : localePath(locale);
   const links = [
-    { href: "#philosophy", label: copy.philosophy },
-    { href: "#environments", label: copy.environments },
-    { href: "#approach", label: copy.approach },
-    { href: "#vision", label: copy.vision },
+    { href: `${prefix}#philosophy`, label: copy.philosophy },
+    { href: `${prefix}#environments`, label: copy.environments },
+    { href: `${prefix}#approach`, label: copy.approach },
+    { href: `${prefix}#vision`, label: copy.vision },
+    {
+      href: localePath(locale, partnershipPath),
+      label: copy.partnerships,
+      // Allow a break at the German compound boundary on narrow screens.
+      mobileLabel: copy.partnerships.replace(/^Architektur/, "Architektur\u00ad"),
+    },
+    { href: localePath(locale, "retreats"), label: copy.retreats },
   ];
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const prefix = isHome ? "" : localePath(locale);
 
   useEffect(() => {
     if (!open) return;
@@ -61,11 +69,10 @@ export function Header({ isHome = true, locale, copy }: { isHome?: boolean; loca
         </a>
         <nav className="desktop-nav" aria-label={copy.main}>
           {links.map((link) => (
-            <a key={link.href} href={`${prefix}${link.href}`}>
+            <a key={link.href} href={link.href}>
               {link.label}
             </a>
           ))}
-          <a href={localePath(locale, "retreats")}>{copy.retreats}</a>
         </nav>
         <div className="header-actions">
           <LanguageSelector locale={locale} label={copy.language} />
@@ -99,14 +106,13 @@ export function Header({ isHome = true, locale, copy }: { isHome?: boolean; loca
         {links.map((link) => (
           <a
             key={link.href}
-            href={`${prefix}${link.href}`}
+            href={link.href}
             onClick={() => setOpen(false)}
           >
-            {link.label}
+            {link.mobileLabel ?? link.label}
             <Arrow />
           </a>
         ))}
-        <a href={localePath(locale, "retreats")} onClick={() => setOpen(false)}>{copy.retreats}<Arrow /></a>
         <a href={`${prefix}#enquiry`} onClick={() => setOpen(false)}>
           {copy.enquiry}
           <Arrow diagonal />

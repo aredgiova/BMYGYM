@@ -52,6 +52,12 @@ test("articles are listed newest first without mutating the source", () => {
 test("all seven languages include the five founder sections and eight Journal themes", () => {
   for (const locale of locales) {
     const copy = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}-editorial.json`, import.meta.url), "utf8"));
+    assert.equal(copy.founder.intro.length, 2, locale);
+    const education = copy.founder.sections[0];
+    assert.equal(education.id, "academic-background", locale);
+    assert.equal(education.qualifications.length, 5, locale);
+    assert.equal(new Set(education.qualifications).size, 5, locale);
+    assert.equal(education.paragraphs.length, 2, locale);
     assert.equal(copy.founder.sections.length, 5, locale);
     assert.equal(new Set(copy.founder.sections.map((section: { id: string }) => section.id)).size, 5, locale);
     assert.ok(copy.founder.description.trim() && copy.founder.imageAlt.trim(), locale);

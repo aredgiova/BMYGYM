@@ -4,6 +4,7 @@ import { localePath, type Locale } from "@/i18n/config";
 import type { CommonCopy } from "@/i18n/types";
 import { CookieSettingsButton } from "@/components/privacy/cookie-notice";
 import { businessConfig } from "@/config/business";
+import { partnershipPath } from "@/config/partnership";
 
 export function Footer({locale, copy, homeLabel}: {locale: Locale; copy: CommonCopy["footer"]; homeLabel: string}) {
   const home = localePath(locale);
@@ -36,6 +37,7 @@ export function Footer({locale, copy, homeLabel}: {locale: Locale; copy: CommonC
         <nav aria-label={copy.explore}>
           <Link href={localePath(locale, "founder")}>{copy.founder}</Link>
           <Link href={localePath(locale, "journal")}>{copy.journal}</Link>
+          <Link href={localePath(locale, partnershipPath)}>{copy.partnerships}</Link>
           <Link href={localePath(locale, "retreats")}>{copy.retreats}</Link>
           <Link href={localePath(locale, "private-consultation")}>{copy.consultation}</Link>
         </nav>

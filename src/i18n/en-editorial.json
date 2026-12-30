@@ -3,10 +3,27 @@
     "title": "Bojana Pesic — Founder & Creative Director",
     "role": "Founder & Creative Director",
     "description": "Bojana Pesic, founder of BMYGYM. A vision shaped by Psychology, Business Administration, movement, wellbeing and bespoke design.",
-    "intro": "BMYGYM brings together human psychology, movement, wellbeing, longevity and the creation of personal environments. Behind this vision is Bojana Pesic, Founder & Creative Director.",
+    "intro": [
+      "BMYGYM brings together psychology, business administration, physical fitness, nutrition, wellbeing and longevity within a distinctive architectural and creative vision.",
+      "Behind this vision is Bojana Pesic, Founder & Creative Director, whose multidisciplinary qualifications combine academic expertise in psychology and business administration with professional qualifications in fitness, personal training and nutrition."
+    ],
     "imageAlt": "Bojana Pesic, Founder & Creative Director of BMYGYM",
     "sections": [
-      {"id": "academic-background", "title": "Academic Background — Psychology & Business Administration", "paragraphs": ["Bojana’s university education in Psychology and Business Administration brings together an understanding of people and a business perspective. This dual foundation is part of BMYGYM’s identity."]},
+      {
+        "id": "academic-background",
+        "title": "Academic & Professional Qualifications",
+        "qualifications": [
+          "University Diploma in Psychology",
+          "University Diploma in Business Administration",
+          "Qualified Fitness Trainer — A & B Licences",
+          "Qualified Personal Trainer",
+          "Qualified Nutrition Consultant"
+        ],
+        "paragraphs": [
+          "Bojana’s multidisciplinary background brings together human psychology, physical fitness, nutrition and business strategy.",
+          "This combination of academic knowledge and professional expertise forms the foundation of BMYGYM’s holistic approach to longevity, integrating physical and psychological wellbeing, movement, nutrition and recovery into bespoke environments."
+        ]
+      },
       {"id": "professional-background", "title": "Professional & Entrepreneurial Background", "paragraphs": ["As Founder & Creative Director, Bojana brings these disciplines into BMYGYM’s entrepreneurial and creative vision: the conception of bespoke environments for movement, recovery and longevity."]},
       {"id": "design-philosophy", "title": "Design Philosophy", "paragraphs": ["Human psychology, wellbeing and design are considered together. The environment is conceived around the person, connecting movement and recovery with the character of the space."]},
       {"id": "vision", "title": "The Vision Behind BMYGYM", "paragraphs": ["BMYGYM — House of Luxury Longevity. Bespoke Longevity Environments. LAND · SEA · AIR.", "The vision connects personal wellbeing with architectural design, creating environments for the way people live, move and recover."]},

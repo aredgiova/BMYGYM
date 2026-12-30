@@ -12,10 +12,14 @@ export function FounderPage({ locale, copy }: { locale: Locale; copy: EditorialC
     <section className="section founder-introduction" aria-labelledby="founder-title">
       <div>
         <h1 id="founder-title"><bdi dir="ltr" lang="en">Bojana Pesic</bdi><span> — {copy.role}</span></h1>
-        <p className="editorial-lead">{copy.intro}</p>
+        {copy.intro.map(paragraph => <p key={paragraph} className="editorial-lead">{paragraph}</p>)}
         <div className="founder-links">
           <TextLink href={`${localePath(locale)}#enquiry`}>{copy.enquiry}</TextLink>
-          <TextLink href={businessConfig.founder.sameAs[0]}><bdi dir="ltr">XING</bdi></TextLink>
+          <div className="founder-profiles">
+            {Object.entries(businessConfig.founder.profiles).map(([name, href]) =>
+              <TextLink key={name} href={href}><bdi dir="ltr">{name}</bdi></TextLink>
+            )}
+          </div>
         </div>
       </div>
       <figure className="founder-page-portrait">
@@ -25,9 +29,16 @@ export function FounderPage({ locale, copy }: { locale: Locale; copy: EditorialC
     <div className="section founder-sections">
       {copy.sections.map(section => <section key={section.id} aria-labelledby={section.id}>
         <h2 id={section.id}>{section.title}</h2>
-        <div>{section.paragraphs.map((paragraph, index) =>
-          <p key={paragraph} {...(section.id === "vision" && index === 0 ? { lang: "en", dir: "ltr" as const } : {})}>{paragraph}</p>
-        )}</div>
+        <div>
+          {section.qualifications && (
+            <ul className="founder-qualifications">
+              {section.qualifications.map(qualification => <li key={qualification}>{qualification}</li>)}
+            </ul>
+          )}
+          {section.paragraphs.map((paragraph, index) =>
+            <p key={paragraph} {...(section.id === "vision" && index === 0 ? { lang: "en", dir: "ltr" as const } : {})}>{paragraph}</p>
+          )}
+        </div>
       </section>)}
     </div>
   </>;

@@ -45,7 +45,7 @@ En integración continua, usar `npm ci` con el archivo de bloqueo versionado. La
 - Componentes de servidor por defecto, con componentes de cliente para navegación móvil, selector de idioma, presentación de bienvenida, consentimiento de analítica y formularios.
 - Páginas bajo `src/app/[locale]/`; `src/proxy.ts` sirve el inglés en URLs sin prefijo. Los otros idiomas usan `/de`, `/es`, `/fr`, `/ru`, `/it` y `/ar`, sin cambiar automáticamente el idioma del visitante.
 - Diccionarios tipados `src/i18n/{idioma}-home.json`, `{idioma}-common.json`, `{idioma}-booking.json` y `{idioma}-editorial.json`. `dictionaries.ts` carga el contenido principal; `common.ts` proporciona mensajes de API; `booking.ts` proporciona los textos de solicitudes de Retreats y consultas privadas; `editorial.ts` carga Founder y Journal; `config.ts` define idiomas y rutas.
-- `src/config/business.ts` centraliza la identidad pública y el perfil XING confirmado; `structured-data.ts` enlaza las entidades y las páginas por identificadores estables. `src/content/founder.ts` controla la aprobación de Founder y `src/content/journal.ts` conserva los artículos y sus estados por idioma.
+- `src/config/business.ts` centraliza la identidad pública y los perfiles personales de LinkedIn y XING. `structured-data.ts` enlaza las entidades y las páginas por identificadores estables. `src/content/founder.ts` controla la aprobación de Founder y `src/content/journal.ts` conserva los artículos y sus estados por idioma.
 - Sharp para la optimización de imágenes. Las imágenes conceptuales se entregan desde `public/images/`; Bodoni Moda y Manrope se sirven localmente desde `public/fonts/`.
 - La API de Resend se invoca con `fetch` del servidor; las claves y la configuración de correo permanecen privadas.
 
@@ -78,6 +78,7 @@ docs/                    Guías de configuración, recursos y publicación
 | `/`                    | Inicio, filosofía, entornos, Blueprint, proceso, conceptos y consulta |
 | `/de`, `/es`, `/fr`, `/ru`, `/it`, `/ar` | La misma experiencia en alemán, español, francés, ruso, italiano y árabe |
 | `/retreats`             | BMYGYM Retreats y solicitud de información o reserva                  |
+| `/architectural-partnerships` | Colaboración con AKP Architekten Kauschke + Partner, enlazada desde `/#architectural-partnership` |
 | `/private-consultation` | Solicitud de consulta privada, pendiente de coordinación             |
 | `/founder`              | Propuesta factual sobre Bojana Pesic, pendiente de aprobación y con `noindex` |
 | `/journal`              | Índice editorial; estado vacío hasta disponer de artículos aprobados |
@@ -91,11 +92,11 @@ docs/                    Guías de configuración, recursos y publicación
 
 Las páginas auxiliares tienen equivalentes en los otros seis idiomas, por ejemplo `/de/privacy`, `/ru/legal`, `/es/retreats`, `/ar/private-consultation`, `/es/founder` o `/it/journal`. Las URLs públicas del inglés permanecen sin `/en`; este segmento se usa para resolver las rutas internas. La navegación ofrece los siete idiomas y conserva la página, la consulta y el ancla al cambiar de idioma. En un artículo, una traducción ausente o en borrador conduce al índice Journal del idioma elegido.
 
-Next.js también genera `robots.txt` y `sitemap.xml` según la configuración del sitio. Los metadatos incluyen idioma, URL canónica y alternativas lingüísticas. Con indexación habilitada, el sitemap incorpora inicio, Retreats, consultas privadas y Journal en los siete idiomas. Founder solo se incorpora tras su aprobación; cada artículo, únicamente en sus traducciones publicadas. Las cuatro páginas legales permanecen excluidas de indexación en sus metadatos. Las previews conservan el sitemap vacío y `noindex`.
+Next.js también genera `robots.txt` y `sitemap.xml` según la configuración del sitio. Los metadatos incluyen idioma, URL canónica y alternativas lingüísticas. Con indexación habilitada, el sitemap incorpora inicio, Architectural Partnerships, Retreats, consultas privadas y Journal en los siete idiomas. Founder solo se incorpora tras su aprobación y cada artículo, únicamente en sus traducciones publicadas. Las cuatro páginas legales permanecen excluidas de indexación en sus metadatos. Las previews conservan el sitemap vacío y `noindex`.
 
 ## Founder y publicación editorial
 
-Founder utiliza una propuesta factual basada en el brief y el retrato existente de Bojana. `founderContentApproved = false` mantiene las siete páginas accesibles para revisión, con `noindex` y fuera del sitemap. La aprobación de textos y fotografía por la titular debe preceder al cambio de ese indicador; habilitar la indexación general no lo sustituye.
+Founder incorpora la introducción y las cinco titulaciones facilitadas por Bojana, sus perfiles de LinkedIn y XING y el retrato existente. `founderContentApproved = false` mantiene las siete páginas accesibles para revisión, con `noindex` y fuera del sitemap. La aprobación de textos y fotografía por la titular debe preceder al cambio de ese indicador.
 
 El Journal está preparado para artículos reales en `src/content/journal.ts`; su colección está vacía intencionalmente. No hay CMS, programación automática ni artículos de muestra publicados. La cadencia mensual depende de recibir material, imágenes, traducciones y aprobación editorial.
 
@@ -138,7 +139,7 @@ El soporte del token `GOOGLE_SITE_VERIFICATION` está preparado, pero esta revis
 
 La [revisión SEO del 24 de noviembre de 2026](docs/seo-search-console.md) conserva el diagnóstico inicial de bloqueo de indexación. La [revisión pública del 8 de diciembre](docs/revision-legal-identidad-2026-12-08.md) registra un estado posterior: robots sin bloqueo global y sitemap publicado con 21 URLs comerciales. Esto no acredita la indexación efectiva ni los permisos de la titular en Search Console.
 
-El código local actual incorpora un grafo compartido con `Organization`, `Person`, `PostalAddress`, `ContactPoint` y `WebSite`, enlazado a los datos específicos de cada `WebPage`, `ProfilePage`, `CollectionPage` y futuro `Article` publicado. Solo se incluye el perfil XING confirmado; faltan las URLs oficiales restantes y los mercados de servicio efectivos. Los datos estructurados no acreditan por sí solos una presencia en Google Maps ni resultados enriquecidos.
+El código local actual incorpora un grafo compartido con `Organization`, `Person`, `PostalAddress`, `ContactPoint` y `WebSite`, enlazado a los datos específicos de cada `WebPage`, `ProfilePage`, `CollectionPage` y futuro `Article` publicado. Los enlaces de LinkedIn y XING se declaran en `Person.sameAs` sin parámetros de seguimiento. Los datos estructurados no acreditan por sí solos una presencia en Google Maps ni resultados enriquecidos.
 
 ## Preparar la publicación
 

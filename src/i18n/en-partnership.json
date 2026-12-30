@@ -1,0 +1,31 @@
+{
+  "description": "Discover how BMYGYM and Berlin’s AKP Architekten Kauschke + Partner bring creative vision and architectural expertise to private commissions worldwide.",
+  "home": {
+    "label": "ARCHITECTURAL PARTNERSHIP",
+    "headline": "A shared vision.",
+    "dialogue": "An architectural dialogue.",
+    "valencia": "Valencia · Spain",
+    "berlin": "Berlin · Germany",
+    "credential": "INTERNATIONAL ARCHITECTURAL PARTNER · EST. 1991",
+    "text": "Bringing together BMYGYM’s creative vision and established architectural expertise to support the realisation of exceptional private commissions worldwide.",
+    "link": "Discover our architectural partnership"
+  },
+  "headline": "Vision meets architectural expertise.",
+  "subtitle": "Independent expertise. Shared aesthetic values.",
+  "location": "Berlin, Germany · Established 1991",
+  "intro": "BMYGYM collaborates with AKP Architekten Kauschke + Partner, an independent Berlin-based architectural practice with more than three decades of experience in architectural design, planning and project realisation.",
+  "collaboration": "Available for international private commissions, the collaboration brings together BMYGYM’s creative vision and established architectural expertise, tailored to the individual requirements of each project.",
+  "disciplines": "CREATIVE VISION · ARCHITECTURE · REALISATION",
+  "partnerLink": "Discover our architectural partner",
+  "diagram": {
+    "vision": "Creative Vision",
+    "visionDetails": "Psychology · Design · Longevity · Concept Development",
+    "architecture": "Architectural Expertise",
+    "architectureDetails": "Architecture · Planning · Project Realisation",
+    "specialists": "SELECTED SPECIALISTS",
+    "craftsmanship": "European Craftsmanship",
+    "craftsmanshipDetails": "Manufacturing · Materials · Technology",
+    "result": "Bespoke Longevity Environments",
+    "environments": "LAND · SEA · AIR"
+  }
+}

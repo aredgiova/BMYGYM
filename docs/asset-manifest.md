@@ -4,6 +4,12 @@ Prepared on 16 October 2026; updated on 22 October 2026 for the supplied archite
 
 ## Image provenance and treatment
 
+### Architectural partnership with AKP
+
+`/images/akp-logo.jpg` is the original 3000 × 3000 grayscale JPEG embedded in the supplied `AKP-Logo.pdf`. The extracted file is byte-for-byte identical to the embedded image. Both the home section and the partnership page use the complete square artwork, with the original white background and proportions. Next.js serves responsive sizes.
+
+`/images/bmygym-akp.png` is a 1200 × 630 social preview pairing the site's Bodoni Moda wordmark with that same AKP artwork on the existing paper background.
+
 ### Additional AERO ONE interpretation · 18 November 2026
 
 The user supplied `C:/Users/User/Downloads/388C1ED7-8C01-4725-9AC6-43081BD8BF91.jpeg` (1670 × 941 pixels, 671,942 bytes) for the additional bespoke interpretation inside AIR. It is encoded as `/images/aero-one-bespoke-private-aviation.webp` (1670 × 941 pixels, 377,824 bytes), using Sharp WebP quality 90 and effort 6, with the colour profile retained. No retouching, generated content or crop was applied. The display preserves the complete composition and source aspect ratio on desktop and mobile.

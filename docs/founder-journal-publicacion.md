@@ -1,14 +1,14 @@
 # Founder y Journal — preparación editorial
 
-Estado del 8 de diciembre de 2026. Estas superficies amplían la identidad visual existente: misma tipografía, paleta, navegación, footer y proporciones; no constituyen un rediseño.
+Actualización del 30 de diciembre de 2026. Las páginas mantienen la tipografía, la paleta y las proporciones del sitio.
 
 ## Founder: propuesta pendiente de aprobación
 
 La página tiene URL propia (`/founder`, `/de/founder`, `/es/founder`, `/fr/founder`, `/ru/founder`, `/it/founder`, `/ar/founder`) y contenido HTML generado en servidor.
 
-Los textos de `src/i18n/*-editorial.json` son una **propuesta editorial pendiente de aprobación por Bojana Pesic**. Se limitan a los hechos del listado recibido: nombre, cargo, formación universitaria en Psicología y Administración de Empresas, relación entre psicología/movimiento/bienestar/longevidad/diseño y los cuatro entornos de actividad. No se han añadido universidades, titulaciones concretas, fechas, antiguos puestos, premios, clientes ni mercados nacionales.
+En `src/i18n/*-editorial.json`, la introducción y el apartado de formación recogen los textos facilitados por Bojana Pesic en inglés y sus traducciones. Las cinco titulaciones incluyen los diplomas universitarios en Psicología y Administración de Empresas y las cualificaciones de entrenadora de fitness con licencias A y B, entrenadora personal y asesora nutricional.
 
-La sección «Trayectoria profesional y empresarial» presenta el rol actual; queda pendiente de la información que la fundadora quiera aportar sobre su trayectoria. La fotografía utiliza el archivo ya presente en la web, `public/images/bojana-pesic.jpeg`; debe aprobarse o sustituirse por la selección definitiva. Se incluye el perfil público XING verificado en esta revisión.
+Se conservan «Trayectoria profesional y empresarial», las tres secciones siguientes y el retrato `public/images/bojana-pesic.jpeg`. La introducción enlaza con las consultas privadas, LinkedIn y XING, en ese orden. Los perfiles se gestionan en `src/config/business.ts`.
 
 `founderContentApproved` en `src/content/founder.ts` permanece en `false`. La página puede revisarse mediante su URL, pero emite `noindex` y queda fuera del sitemap. Cambiarlo a `true` solo después de aprobar texto, traducciones y fotografía. La indexación de producción también requiere el ajuste global `ENABLE_INDEXING=true`.
 

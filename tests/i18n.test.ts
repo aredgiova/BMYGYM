@@ -23,7 +23,8 @@ test("Arabic is the seventh language and preserves the existing language order",
   for (const locale of locales) assert.equal(localeDirection(locale), locale === "ar" ? "rtl" : "ltr");
 });
 
-for (const category of ["common","home","booking","retreats","editorial"]) {
+const categories = ["common", "home", "booking", "retreats", "editorial", "partnership"];
+for (const category of categories) {
   test(`every ${category} translation covers the full English content`, () => {
     const english = JSON.parse(readFileSync(new URL(`../src/i18n/en-${category}.json`,import.meta.url),"utf8"));
     for (const locale of locales) {
@@ -58,7 +59,7 @@ test("Arabic mixed-script copy keeps directional isolates balanced without overr
     }
     for (const [key, item] of Object.entries(value as Record<string, unknown>)) verify(item, `${path}.${key}`);
   }
-  for (const category of ["common", "home", "booking", "retreats", "editorial"]) {
+  for (const category of categories) {
     verify(JSON.parse(readFileSync(new URL(`../src/i18n/ar-${category}.json`, import.meta.url), "utf8")), category);
   }
 });

@@ -7,7 +7,10 @@ export const businessConfig = {
     name: "Bojana Pesic",
     jobTitle: "Founder & Creative Director",
     path: "founder",
-    sameAs: ["https://www.xing.com/profile/Bojana_Pesic"],
+    profiles: {
+      LinkedIn: "https://www.linkedin.com/in/bojana-p-99a105164?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+      XING: "https://www.xing.com/profile/Bojana_Pesic",
+    },
   },
   address: {
     streetAddress: "Avda. Primado Reig 129",

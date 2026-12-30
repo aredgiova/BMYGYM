@@ -27,9 +27,10 @@ test("previews never list indexable pages, even with approved founder and publis
 
 test("main-page sitemap alternates resolve to all seven actual canonical language routes", () => {
   const entries = buildSitemap(site);
-  assert.equal(entries.length, locales.length * 4);
+  const pages = ["", "architectural-partnerships", "retreats", "private-consultation", "journal"];
+  assert.equal(entries.length, locales.length * pages.length);
   assert.equal(new Set(entries.map(entry => entry.url)).size, entries.length);
-  for (const page of ["", "retreats", "private-consultation", "journal"]) {
+  for (const page of pages) {
     for (const locale of locales) {
       const entry = entries.find(item => item.url === site.url + localePath(locale, page));
       assert.ok(entry, `${locale}/${page}`);

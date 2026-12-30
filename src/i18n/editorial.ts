@@ -13,9 +13,9 @@ export type EditorialCopy = {
     title: string;
     role: string;
     description: string;
-    intro: string;
+    intro: string[];
     imageAlt: string;
-    sections: { id: string; title: string; paragraphs: string[] }[];
+    sections: { id: string; title: string; qualifications?: string[]; paragraphs: string[] }[];
     enquiry: string;
   };
   journal: {

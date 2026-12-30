@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { articleStructuredData, homeStructuredData, organizationStructuredData, pageStructuredData, serializeStructuredData } from "../src/config/structured-data.ts";
+import { articleStructuredData, homeStructuredData, organizationStructuredData, pageStructuredData, partnershipStructuredData, serializeStructuredData } from "../src/config/structured-data.ts";
 import { locales, localePath } from "../src/i18n/config.ts";
 import { businessConfig } from "../src/config/business.ts";
 
@@ -43,11 +43,15 @@ test("all languages connect one business, founder and website to matching legal 
   }
 });
 
-test("only the verified founder profile is asserted and no unconfirmed service markets are invented", () => {
+test("the founder's personal profiles use canonical URLs and stay separate from the business", () => {
   const graph = organizationStructuredData({...options, locale: "en"})["@graph"];
   const organization = graph.find(item => item["@type"] === "Organization")!;
   const founder = graph.find(item => item["@type"] === "Person")!;
-  assert.deepEqual(founder.sameAs, ["https://www.xing.com/profile/Bojana_Pesic"]);
+  assert.deepEqual(Object.keys(businessConfig.founder.profiles), ["LinkedIn", "XING"]);
+  assert.deepEqual(founder.sameAs, [
+    "https://www.linkedin.com/in/bojana-p-99a105164",
+    "https://www.xing.com/profile/Bojana_Pesic",
+  ]);
   assert.equal("sameAs" in organization, false);
   assert.equal("areaServed" in organization, false);
 });
@@ -72,6 +76,23 @@ test("the founder profile and main pages use localized canonical URLs and shared
       assert.equal(page.publisher["@id"], options.url + "/#organization");
       if (path === "founder") assert.equal(page.mainEntity?.["@id"], options.url + "/#bojana-pesic");
     }
+  }
+});
+
+test("the partnership identifies the independent Berlin studio and keeps BMYGYM as publisher", () => {
+  for (const locale of locales) {
+    const page = partnershipStructuredData({ ...options, locale, title: "Architectural Partnerships" })["@graph"][0];
+    assert.equal(page.url, options.url + localePath(locale, "architectural-partnerships"));
+    assert.equal(page.inLanguage, locale);
+    assert.deepEqual(page.about[0], page.publisher);
+    assert.deepEqual(page.about[1], {
+      "@type": "Organization",
+      name: "AKP Architekten Kauschke + Partner",
+      url: "https://architekten-kauschke.de/de/",
+      logo: options.url + "/images/akp-logo.jpg",
+      foundingDate: "1991",
+      address: { "@type": "PostalAddress", addressLocality: "Berlin", addressCountry: "DE" },
+    });
   }
 });
 

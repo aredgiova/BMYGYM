@@ -1,5 +1,6 @@
 import { locales, localePath, type Locale } from "../i18n/config.ts";
 import { businessConfig } from "./business.ts";
+import { akp, partnershipPath } from "./partnership.ts";
 
 type IdentityStructuredDataOptions = {
   url: string;
@@ -75,7 +76,8 @@ export function organizationStructuredData({url, name, email, locale, descriptio
         "@id": ids.founder,
         name: founder.name,
         jobTitle: founder.jobTitle,
-        sameAs: [...founder.sameAs],
+        // Keep sharing parameters on the visible links only.
+        sameAs: Object.values(founder.profiles).map(href => href.split("?")[0]),
         url: ids.origin + localePath(locale, founder.path),
         worksFor: {"@id": ids.organization},
         mainEntityOfPage: {"@id": `${ids.origin}${localePath(locale, founder.path)}#webpage`},
@@ -116,6 +118,28 @@ export function pageStructuredData({url, locale, path, title, description, type 
 /** Backwards-compatible home API; the shared identity is supplied by the layout. */
 export function homeStructuredData({url, name, locale, description}: IdentityStructuredDataOptions) {
   return pageStructuredData({url, locale, path: "", title: name, description});
+}
+
+export function partnershipStructuredData(options: Omit<PageStructuredDataOptions, "path" | "type">) {
+  const page = pageStructuredData({ ...options, path: partnershipPath });
+  const webPage = page["@graph"][0];
+  return {
+    ...page,
+    "@graph": [{
+      ...webPage,
+      about: [
+        webPage.about,
+        {
+          "@type": "Organization",
+          name: akp.name,
+          url: akp.url,
+          logo: new URL(akp.logo.src, options.url).href,
+          foundingDate: "1991",
+          address: { "@type": "PostalAddress", addressLocality: "Berlin", addressCountry: "DE" },
+        },
+      ],
+    }],
+  };
 }
 
 /** Only call for a published article whose dates, author and image are visible in HTML. */

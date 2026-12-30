@@ -8,6 +8,7 @@ import { Environments } from "@/features/home/environments";
 import { Blueprint } from "@/features/home/blueprint";
 import { Approach } from "@/features/home/approach";
 import { Vision } from "@/features/home/vision";
+import { ArchitecturalPartnership } from "@/features/partnership/home-section";
 import { EnquirySection } from "@/features/enquiry/enquiry-section";
 
 import { notFound } from "next/navigation";
@@ -42,6 +43,7 @@ export default async function HomePage({params}: {params: Promise<{locale:string
         <Blueprint copy={home} />
         <Approach copy={home} />
         <Vision copy={home} />
+        <ArchitecturalPartnership locale={locale} />
         <EnquirySection locale={locale} copy={common} />
       </main>
       <Footer locale={locale} copy={common.footer} homeLabel={common.nav.home} />
